@@ -25,6 +25,13 @@ namespace MatchVault.Controllers
             return View();
         }
 
+        [IgnoreAntiforgeryToken]
+        public IActionResult Status(int code)
+        {
+            Response.StatusCode = code is >= 400 and <= 599 ? code : 404;
+            return View("Status", Response.StatusCode);
+        }
+
         public IActionResult Privacy()
         {
             return View();
@@ -34,8 +41,10 @@ namespace MatchVault.Controllers
             Duration = 0,
             Location = ResponseCacheLocation.None,
             NoStore = true)]
+        [IgnoreAntiforgeryToken]
         public IActionResult Error()
         {
+            Response.StatusCode = 500;
             return View(new ErrorViewModel
             {
                 RequestId = Activity.Current?.Id

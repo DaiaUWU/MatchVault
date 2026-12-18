@@ -22,6 +22,8 @@ namespace MatchVault.Models
         public string? Biography { get; set; }
 
         [Display(Name = "Profile Image")]
+        [StringLength(2048)]
+        [RegularExpression(@"https?://[^\s]+", ErrorMessage = "Enter an HTTP or HTTPS image URL.")]
         public string? ImageUrl { get; set; }
 
         public DateTime? DebutDate { get; set; }

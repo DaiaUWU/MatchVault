@@ -1,0 +1,25 @@
+@model MatchVault.ViewModels.ReviewInput
+@{
+    ViewData["Title"] = "Your review";
+}
+<div class="card bg-dark p-4 p-md-5 mx-auto my-5 auth-panel">
+    <h1 class="h2">Your review</h1>
+    <p class="text-secondary">@ViewBag.MatchTitle</p>
+    <form asp-action="Edit" method="post">
+        <input type="hidden" asp-for="MatchId" />
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <div class="mb-3">
+            <label asp-for="Score" class="form-label">Rating (1–10)</label>
+            <input asp-for="Score" min="1" max="10" class="form-control" />
+            <span asp-validation-for="Score" class="text-danger"></span>
+        </div>
+        <div class="mb-4">
+            <label asp-for="Comment" class="form-label"></label>
+            <textarea asp-for="Comment" class="form-control" rows="5" maxlength="1000"></textarea>
+            <span asp-validation-for="Comment" class="text-danger"></span>
+        </div>
+        <button type="submit" class="btn btn-danger">Save review</button>
+        <a asp-controller="Matches" asp-action="Details" asp-route-id="@Model.MatchId" class="btn btn-outline-light">Cancel</a>
+    </form>
+</div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

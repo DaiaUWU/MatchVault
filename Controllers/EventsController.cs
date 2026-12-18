@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 
 
 using Microsoft.AspNetCore.Mvc;
@@ -50,14 +51,16 @@ namespace MatchVault.Controllers
         }
 
         // GET: /Events/Create
+        [Authorize(Roles = RoleNames.Administrator)]
         public IActionResult Create()
         {
-            return View();
+            return View(new Event { EventDate = DateTime.Today });
         }
 
         // POST: /Events/Create
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = RoleNames.Administrator)]
         public async Task<IActionResult> Create(
             [Bind("Name,Promotion,EventDate,Venue,Location,Description,ImageUrl")]
             Event wrestlingEvent)
@@ -72,6 +75,7 @@ namespace MatchVault.Controllers
         }
 
         // GET: /Events/Edit/5
+        [Authorize(Roles = RoleNames.Administrator)]
         public async Task<IActionResult> Edit(int? id)
         {
             if (id == null)
@@ -88,6 +92,7 @@ namespace MatchVault.Controllers
         // POST: /Events/Edit/5
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = RoleNames.Administrator)]
         public async Task<IActionResult> Edit(
             int id,
             [Bind("Id,Name,Promotion,EventDate,Venue,Location,Description,ImageUrl")]
@@ -102,6 +107,15 @@ namespace MatchVault.Controllers
             try
             {
                 _context.Update(wrestlingEvent);
+                // Keep the copied event details consistent for linked matches.
+                var linkedMatches = await _context.Matches
+                    .Where(m => m.EventId == id).ToListAsync();
+                foreach (var match in linkedMatches)
+                {
+                    match.Event = wrestlingEvent.Name;
+                    match.Promotion = wrestlingEvent.Promotion;
+                    match.MatchDate = wrestlingEvent.EventDate;
+                }
                 await _context.SaveChangesAsync();
             }
             catch (DbUpdateConcurrencyException)
@@ -116,6 +130,7 @@ namespace MatchVault.Controllers
         }
 
         // GET: /Events/Delete/5
+        [Authorize(Roles = RoleNames.Administrator)]
         public async Task<IActionResult> Delete(int? id)
         {
             if (id == null)
@@ -133,6 +148,7 @@ namespace MatchVault.Controllers
         // POST: /Events/Delete/5
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = RoleNames.Administrator)]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
             var wrestlingEvent = await _context.Events.FindAsync(id);

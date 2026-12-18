@@ -41,6 +41,8 @@ namespace MatchVault.Models
         public string? Description { get; set; }
 
         [Display(Name = "Match Image")]
+        [StringLength(2048)]
+        [RegularExpression(@"https?://[^\s]+", ErrorMessage = "Enter an HTTP or HTTPS image URL.")]
         public string? ImageUrl { get; set; }
 
         // Relationship with wrestling event
@@ -59,6 +61,7 @@ namespace MatchVault.Models
         public string? Winner { get; set; }
 
         [Display(Name = "Duration (minutes)")]
+        [Range(1, 1440)]
         public int? DurationMinutes { get; set; }
 
         [Range(0, 10)]

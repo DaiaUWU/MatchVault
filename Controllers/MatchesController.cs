@@ -1,3 +1,5 @@
+using MatchVault.Services;
+using Microsoft.AspNetCore.Authorization;
 
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
@@ -10,67 +12,19 @@ namespace MatchVault.Controllers
     public class MatchesController : Controller
     {
         private readonly ApplicationDbContext _context;
+        private readonly IMatchCatalogService _catalog;
+        private readonly ICommunityService _community;
 
-        public MatchesController(ApplicationDbContext context)
+        public MatchesController(ApplicationDbContext context, IMatchCatalogService catalog, ICommunityService community)
         {
             _context = context;
+            _catalog = catalog;
+            _community = community;
         }
 
-        // GET: /Matches
-        // Search, Filter and Sort
-        public async Task<IActionResult> Index(
-            string? search,
-            string? promotion,
-            string? sort)
+        public async Task<IActionResult> Index(string? search, string? promotion, string? sort, int page = 1)
         {
-            var query = _context.Matches
-                .Include(m => m.WrestlingEvent)
-                .AsQueryable();
-
-            if (!string.IsNullOrWhiteSpace(search))
-            {
-                search = search.Trim();
-
-                query = query.Where(m =>
-                    m.Title.Contains(search) ||
-                    m.Wrestler1.Contains(search) ||
-                    m.Wrestler2.Contains(search) ||
-                    m.Event.Contains(search));
-            }
-
-            if (!string.IsNullOrWhiteSpace(promotion))
-            {
-                query = query.Where(m =>
-                    m.Promotion == promotion);
-            }
-
-            query = sort switch
-            {
-                "oldest" => query
-                    .OrderBy(m => m.MatchDate),
-
-                "rating_high" => query
-                    .OrderByDescending(m => m.Rating),
-
-                "rating_low" => query
-                    .OrderBy(m => m.Rating == null)
-                    .ThenBy(m => m.Rating),
-
-                "title" => query
-                    .OrderBy(m => m.Title),
-
-                _ => query
-                    .OrderByDescending(m => m.MatchDate)
-            };
-
-            ViewBag.Promotions = await _context.Matches
-                .Where(m => m.Promotion != "")
-                .Select(m => m.Promotion)
-                .Distinct()
-                .OrderBy(p => p)
-                .ToListAsync();
-
-            return View(await query.ToListAsync());
+            return View(await _catalog.SearchAsync(search, promotion, sort, page));
         }
 
         // GET: /Matches/Details/5
@@ -86,10 +40,12 @@ namespace MatchVault.Controllers
             if (match == null)
                 return NotFound();
 
+            ViewBag.Reviews = await _community.GetReviewsAsync(match.Id);
             return View(match);
         }
 
         // GET: /Matches/Create
+        [Authorize(Roles = RoleNames.Administrator)]
         public async Task<IActionResult> Create(int? eventId)
         {
             await LoadEvents(eventId);
@@ -119,7 +75,8 @@ namespace MatchVault.Controllers
         // POST: /Matches/Create
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create(Match match)
+        [Authorize(Roles = RoleNames.Administrator)]
+        public async Task<IActionResult> Create([Bind("Title,Wrestler1,Wrestler2,Promotion,Event,MatchDate,Description,ImageUrl,EventId,MatchType,Winner,DurationMinutes,Rating")] Match match)
         {
             ModelState.Remove(nameof(Match.WrestlingEvent));
 
@@ -146,6 +103,7 @@ namespace MatchVault.Controllers
         }
 
         // GET: /Matches/Edit/5
+        [Authorize(Roles = RoleNames.Administrator)]
         public async Task<IActionResult> Edit(int? id)
         {
             if (id == null)
@@ -164,7 +122,8 @@ namespace MatchVault.Controllers
         // POST: /Matches/Edit/5
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, Match match)
+        [Authorize(Roles = RoleNames.Administrator)]
+        public async Task<IActionResult> Edit(int id, [Bind("Id,Title,Wrestler1,Wrestler2,Promotion,Event,MatchDate,Description,ImageUrl,EventId,MatchType,Winner,DurationMinutes,Rating")] Match match)
         {
             if (id != match.Id)
                 return NotFound();
@@ -207,6 +166,7 @@ namespace MatchVault.Controllers
         }
 
         // GET: /Matches/Delete/5
+        [Authorize(Roles = RoleNames.Administrator)]
         public async Task<IActionResult> Delete(int? id)
         {
             if (id == null)
@@ -225,6 +185,7 @@ namespace MatchVault.Controllers
         // POST: /Matches/Delete/5
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = RoleNames.Administrator)]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
             var match = await _context.Matches.FindAsync(id);
@@ -272,6 +233,7 @@ namespace MatchVault.Controllers
                 .OrderByDescending(e => e.EventDate)
                 .ToListAsync();
 
+            ViewBag.EventMetadata = events;
             ViewBag.Events = new SelectList(
                 events,
                 "Id",

@@ -1,4 +1,4 @@
-﻿
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -86,7 +86,7 @@
         <div class="container">
 
             <a class="navbar-brand matchvault-brand"
-               asp-controller="Home"
+               asp-area="" asp-controller="Home"
                asp-action="Index">
                 Match<span>Vault</span>
             </a>
@@ -109,7 +109,7 @@
 
                     <li class="nav-item">
                         <a class="nav-link @(currentController == "Home" ? "active" : "")"
-                           asp-controller="Home"
+                           asp-area="" asp-controller="Home"
                            asp-action="Index">
                             Home
                         </a>
@@ -117,7 +117,7 @@
 
                     <li class="nav-item">
                         <a class="nav-link @(currentController == "Events" ? "active" : "")"
-                           asp-controller="Events"
+                           asp-area="" asp-controller="Events"
                            asp-action="Index">
                             Events
                         </a>
@@ -125,7 +125,7 @@
 
                     <li class="nav-item">
                         <a class="nav-link @(currentController == "Matches" ? "active" : "")"
-                           asp-controller="Matches"
+                           asp-area="" asp-controller="Matches"
                            asp-action="Index">
                             Matches
                         </a>
@@ -133,12 +133,13 @@
 
                     <li class="nav-item">
                         <a class="nav-link @(currentController == "Wrestlers" ? "active" : "")"
-                           asp-controller="Wrestlers"
+                           asp-area="" asp-controller="Wrestlers"
                            asp-action="Index">
                             Wrestlers
                         </a>
                     </li>
 
+                    <partial name="_AccountNavigation" />
                 </ul>
 
             </div>
@@ -159,7 +160,7 @@
             &copy; @DateTime.Now.Year - MatchVault
         </span>
 
-        <a asp-controller="Home"
+        <a asp-area="" asp-controller="Home"
            asp-action="Privacy">
             Privacy Policy
         </a>

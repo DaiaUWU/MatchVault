@@ -114,3 +114,10 @@ footer {
 footer a {
     color: #e63946;
 }
+
+.auth-panel { max-width: 520px; }
+.review-comment { white-space: pre-wrap; overflow-wrap: anywhere; }
+.navbar .navbar-nav { align-items: center; }
+@media (max-width: 991px) {
+    .navbar .navbar-nav { align-items: flex-start; }
+}

@@ -1,0 +1,37 @@
+@model IReadOnlyList<MatchReview>
+@{
+    ViewData["Title"] = "Administration";
+}
+<section class="py-5">
+    <h1 class="fw-bold mb-4">Administration</h1>
+    <div class="row g-3 mb-4">
+        <div class="col-6 col-lg-3"><div class="card bg-dark p-3"><span class="text-secondary">Matches</span><strong class="display-6">@ViewBag.Matches</strong></div></div>
+        <div class="col-6 col-lg-3"><div class="card bg-dark p-3"><span class="text-secondary">Events</span><strong class="display-6">@ViewBag.Events</strong></div></div>
+        <div class="col-6 col-lg-3"><div class="card bg-dark p-3"><span class="text-secondary">Wrestlers</span><strong class="display-6">@ViewBag.Wrestlers</strong></div></div>
+        <div class="col-6 col-lg-3"><div class="card bg-dark p-3"><span class="text-secondary">Users</span><strong class="display-6">@ViewBag.Users</strong></div></div>
+    </div>
+    <h2 class="h4">Manage the catalog</h2>
+    <div class="d-flex flex-wrap gap-2 mb-5">
+        <a asp-area="" asp-controller="Matches" asp-action="Index" class="btn btn-outline-light">Matches</a>
+        <a asp-area="" asp-controller="Events" asp-action="Index" class="btn btn-outline-light">Events</a>
+        <a asp-area="" asp-controller="Wrestlers" asp-action="Index" class="btn btn-outline-light">Wrestlers</a>
+    </div>
+    <h2 class="h4">Latest reviews</h2>
+    @if (Model.Count == 0)
+    {
+        <p class="text-secondary">No reviews to moderate.</p>
+    }
+    @foreach (var review in Model)
+    {
+        <article class="card bg-dark p-3 mb-3">
+            <a asp-area="" asp-controller="Matches" asp-action="Details" asp-route-id="@review.MatchId" class="link-light fw-bold">@review.Match.Title</a>
+            <p class="text-secondary mb-1">@review.User.UserName · @review.Score / 10</p>
+            <p class="review-comment">@review.Comment</p>
+            <form asp-area="" asp-controller="Reviews" asp-action="Delete" method="post">
+                <input type="hidden" name="id" value="@review.Id" />
+                <input type="hidden" name="matchId" value="@review.MatchId" />
+                <button class="btn btn-outline-danger btn-sm" type="submit">Delete review</button>
+            </form>
+        </article>
+    }
+</section>

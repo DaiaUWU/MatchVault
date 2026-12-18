@@ -1,5 +1,5 @@
 
-@model IEnumerable<MatchVault.Models.Match>
+@model MatchVault.ViewModels.PagedMatches
 
 @{
     ViewData["Title"] = "Wrestling Matches";
@@ -8,12 +8,7 @@
     var promotion = Context.Request.Query["promotion"].ToString();
     var sort = Context.Request.Query["sort"].ToString();
 
-    var promotions = Model
-        .Where(m => !string.IsNullOrWhiteSpace(m.Promotion))
-        .Select(m => m.Promotion!)
-        .Distinct()
-        .OrderBy(p => p)
-        .ToList();
+    var promotions = Model.Promotions;
 }
 
 <div class="container py-5">
@@ -26,11 +21,14 @@
             </p>
         </div>
 
+@if (User.IsInRole(RoleNames.Administrator))
+{
         <a asp-controller="Matches"
            asp-action="Create"
            class="btn btn-danger">
             + Add Match
         </a>
+}
     </div>
 
     <!-- SEARCH AND FILTER -->
@@ -130,11 +128,11 @@
         </h3>
 
         <span class="text-secondary">
-            @Model.Count() matches found
+            @Model.TotalCount matches found
         </span>
     </div>
 
-    @if (!Model.Any())
+    @if (!Model.Items.Any())
     {
         <div class="text-center py-5">
             <h3 class="text-white">No matches found</h3>
@@ -147,7 +145,7 @@
     {
         <div class="row g-4">
 
-            @foreach (var match in Model)
+            @foreach (var match in Model.Items)
             {
                 <div class="col-md-6 col-lg-4">
                     <div class="card bg-dark text-white border-secondary h-100 shadow overflow-hidden">
@@ -243,3 +241,18 @@
     }
 
 </div>
+
+@if (Model.TotalPages > 1)
+{
+    <nav aria-label="Match pages" class="d-flex justify-content-center align-items-center gap-3 mb-5">
+        @if (Model.Page > 1)
+        {
+            <a class="btn btn-outline-light" asp-action="Index" asp-route-page="@(Model.Page - 1)" asp-route-search="@search" asp-route-promotion="@promotion" asp-route-sort="@sort">Previous</a>
+        }
+        <span>Page @Model.Page of @Model.TotalPages</span>
+        @if (Model.Page < Model.TotalPages)
+        {
+            <a class="btn btn-outline-light" asp-action="Index" asp-route-page="@(Model.Page + 1)" asp-route-search="@search" asp-route-promotion="@promotion" asp-route-sort="@sort">Next</a>
+        }
+    </nav>
+}

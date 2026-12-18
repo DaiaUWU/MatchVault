@@ -93,19 +93,25 @@
                     }
 
                     <div class="mt-4 d-flex flex-wrap gap-2">
+@if (User.IsInRole(RoleNames.Administrator))
+{
                         <a asp-controller="Events"
                            asp-action="Edit"
                            asp-route-id="@Model.Id"
                            class="btn btn-outline-light">
                             Edit Event
                         </a>
+}
 
+@if (User.IsInRole(RoleNames.Administrator))
+{
                         <a asp-controller="Events"
                            asp-action="Delete"
                            asp-route-id="@Model.Id"
                            class="btn btn-outline-danger">
                             Delete Event
                         </a>
+}
                     </div>
 
                 </div>
@@ -128,12 +134,15 @@
                 </p>
             </div>
 
+@if (User.IsInRole(RoleNames.Administrator))
+{
             <a asp-controller="Matches"
                asp-action="Create"
                asp-route-eventId="@Model.Id"
                class="btn btn-danger">
                 + Add Match
             </a>
+}
         </div>
 
         @if (eventMatches.Any())

@@ -1,4 +1,4 @@
-﻿
+
 @{
     ViewData["Title"] = "Home";
 }
@@ -182,38 +182,15 @@
 </section>
 
 
-<!-- BUILD YOUR COLLECTION -->
 <section class="py-5">
-
-    <h2 class="fw-bold mb-4">
-        Build Your Collection
-    </h2>
-
-    <p class="text-secondary mb-4">
-        Expand MatchVault by adding your favorite
-        wrestling matches, wrestlers and events.
-    </p>
-
-    <div class="d-flex flex-wrap gap-3">
-
-        <a asp-controller="Matches"
-           asp-action="Create"
-           class="btn btn-danger">
-            + Add Match
-        </a>
-
-        <a asp-controller="Wrestlers"
-           asp-action="Create"
-           class="btn btn-outline-danger">
-            + Add Wrestler
-        </a>
-
-        <a asp-controller="Events"
-           asp-action="Create"
-           class="btn btn-outline-danger">
-            + Add Event
-        </a>
-
-    </div>
-
+    <h2 class="fw-bold">Your personal vault</h2>
+    <p class="text-secondary">Save your favorite matches and share your ratings with the community.</p>
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <a asp-controller="Collection" asp-action="Index" class="btn btn-danger">My collection</a>
+    }
+    else
+    {
+        <a asp-controller="Account" asp-action="Register" class="btn btn-danger">Create an account</a>
+    }
 </section>

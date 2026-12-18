@@ -16,3 +16,9 @@ obj/
 
 # Local configuration
 appsettings.Development.local.json
+
+# Test output and local secrets
+TestResults/
+*.coverage
+*.coveragexml
+appsettings.Local.json

@@ -64,6 +64,7 @@
                     <input asp-for="Venue"
                            class="form-control"
                            placeholder="e.g. Lincoln Financial Field" />
+                    <span asp-validation-for="Venue" class="text-danger"></span>
                 </div>
 
                 <div class="mb-3">
@@ -71,6 +72,7 @@
                     <input asp-for="Location"
                            class="form-control"
                            placeholder="e.g. Philadelphia, USA" />
+                    <span asp-validation-for="Location" class="text-danger"></span>
                 </div>
 
                 <div class="mb-3">
@@ -78,6 +80,7 @@
                     <input asp-for="ImageUrl"
                            class="form-control"
                            placeholder="https://example.com/poster.jpg" />
+                    <span asp-validation-for="ImageUrl" class="text-danger"></span>
                 </div>
 
                 <div class="mb-4">

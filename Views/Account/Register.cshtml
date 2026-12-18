@@ -1,0 +1,34 @@
+@model MatchVault.ViewModels.RegisterInput
+@{
+    ViewData["Title"] = "Create account";
+}
+<div class="card bg-dark p-4 p-md-5 mx-auto my-5 auth-panel">
+    <h1 class="h2 mb-4">Create account</h1>
+    <form asp-action="Register" method="post">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <div class="mb-3">
+            <label asp-for="UserName" class="form-label"></label>
+            <input asp-for="UserName" class="form-control" autocomplete="username" />
+            <span asp-validation-for="UserName" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Email" class="form-label"></label>
+            <input asp-for="Email" class="form-control" autocomplete="email" />
+            <span asp-validation-for="Email" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Password" class="form-label"></label>
+            <input asp-for="Password" class="form-control" autocomplete="new-password" />
+            <span asp-validation-for="Password" class="text-danger"></span>
+            <p class="form-text text-secondary">At least 8 characters, including upper and lower case, a number and a symbol.</p>
+        </div>
+        <div class="mb-4">
+            <label asp-for="ConfirmPassword" class="form-label"></label>
+            <input asp-for="ConfirmPassword" class="form-control" autocomplete="new-password" />
+            <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+        </div>
+        <button class="btn btn-danger w-100" type="submit">Register</button>
+    </form>
+    <p class="mt-4 mb-0">Already a member? <a class="link-light" asp-action="Login">Sign in</a></p>
+</div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

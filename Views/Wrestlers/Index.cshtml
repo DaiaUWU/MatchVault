@@ -15,11 +15,14 @@
             </p>
         </div>
 
+@if (User.IsInRole(RoleNames.Administrator))
+{
         <a asp-controller="Wrestlers"
            asp-action="Create"
            class="btn btn-danger">
             + Add Wrestler
         </a>
+}
     </div>
 
     @if (!Model.Any())

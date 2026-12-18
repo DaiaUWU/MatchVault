@@ -44,6 +44,7 @@
                                class="form-label"></label>
                         <input asp-for="Country"
                                class="form-control" />
+                    <span asp-validation-for="Country" class="text-danger"></span>
                     </div>
 
                     <div class="col-md-6 mb-3">
@@ -51,6 +52,7 @@
                                class="form-label"></label>
                         <input asp-for="Promotion"
                                class="form-control" />
+                    <span asp-validation-for="Promotion" class="text-danger"></span>
                     </div>
                 </div>
 
@@ -63,6 +65,7 @@
                            type="date"
                            class="form-control"
                            value="@(Model.DebutDate?.ToString("yyyy-MM-dd"))" />
+                    <span asp-validation-for="DebutDate" class="text-danger"></span>
                 </div>
 
                 <div class="mb-3">
@@ -72,6 +75,7 @@
                     </label>
                     <input asp-for="ImageUrl"
                            class="form-control" />
+                    <span asp-validation-for="ImageUrl" class="text-danger"></span>
                 </div>
 
                 <div class="mb-4">
@@ -80,6 +84,7 @@
                     <textarea asp-for="Biography"
                               class="form-control"
                               rows="5"></textarea>
+                    <span asp-validation-for="Biography" class="text-danger"></span>
                 </div>
 
                 <button type="submit"

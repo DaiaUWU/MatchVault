@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -41,6 +42,7 @@ namespace MatchVault.Controllers
         }
 
         // GET: /Wrestlers/Create
+        [Authorize(Roles = RoleNames.Administrator)]
         public IActionResult Create()
         {
             return View();
@@ -49,6 +51,7 @@ namespace MatchVault.Controllers
         // POST: /Wrestlers/Create
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = RoleNames.Administrator)]
         public async Task<IActionResult> Create(
             [Bind("Name,Country,Promotion,Biography,ImageUrl,DebutDate")]
             Wrestler wrestler)
@@ -63,6 +66,7 @@ namespace MatchVault.Controllers
         }
 
         // GET: /Wrestlers/Edit/5
+        [Authorize(Roles = RoleNames.Administrator)]
         public async Task<IActionResult> Edit(int? id)
         {
             if (id == null)
@@ -79,6 +83,7 @@ namespace MatchVault.Controllers
         // POST: /Wrestlers/Edit/5
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = RoleNames.Administrator)]
         public async Task<IActionResult> Edit(
             int id,
             [Bind("Id,Name,Country,Promotion,Biography,ImageUrl,DebutDate")]
@@ -112,6 +117,7 @@ namespace MatchVault.Controllers
         }
 
         // GET: /Wrestlers/Delete/5
+        [Authorize(Roles = RoleNames.Administrator)]
         public async Task<IActionResult> Delete(int? id)
         {
             if (id == null)
@@ -129,6 +135,7 @@ namespace MatchVault.Controllers
         // POST: /Wrestlers/Delete/5
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = RoleNames.Administrator)]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
             var wrestler = await _context.Wrestlers.FindAsync(id);

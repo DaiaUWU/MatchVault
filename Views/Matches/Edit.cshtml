@@ -54,6 +54,13 @@
                         <option value="">No linked event</option>
                     </select>
                     <span asp-validation-for="EventId" class="text-danger"></span>
+                <div id="eventMetadata" hidden>
+                    @foreach (var entry in (IEnumerable<MatchVault.Models.Event>)ViewBag.EventMetadata)
+                    {
+                        <div data-event-id="@entry.Id" data-event-name="@entry.Name"
+                             data-promotion="@entry.Promotion" data-date="@entry.EventDate.ToString("yyyy-MM-dd")"></div>
+                    }
+                </div>
                 </div>
 
                 <div class="row">
@@ -81,11 +88,13 @@
                 <div class="mb-3">
                     <label asp-for="MatchType" class="form-label"></label>
                     <input asp-for="MatchType" class="form-control" />
+                    <span asp-validation-for="MatchType" class="text-danger"></span>
                 </div>
 
                 <div class="mb-3">
                     <label asp-for="Winner" class="form-label"></label>
                     <input asp-for="Winner" class="form-control" />
+                    <span asp-validation-for="Winner" class="text-danger"></span>
                 </div>
 
                 <div class="row">
@@ -93,8 +102,9 @@
                         <label asp-for="DurationMinutes" class="form-label"></label>
                         <input asp-for="DurationMinutes"
                                type="number"
-                               min="0"
+                               min="1"
                                class="form-control" />
+                    <span asp-validation-for="DurationMinutes" class="text-danger"></span>
                     </div>
 
                     <div class="col-md-6 mb-3">
@@ -112,6 +122,7 @@
                 <div class="mb-3">
                     <label asp-for="ImageUrl" class="form-label"></label>
                     <input asp-for="ImageUrl" class="form-control" />
+                    <span asp-validation-for="ImageUrl" class="text-danger"></span>
                 </div>
 
                 <div class="mb-4">
@@ -119,6 +130,7 @@
                     <textarea asp-for="Description"
                               class="form-control"
                               rows="5"></textarea>
+                    <span asp-validation-for="Description" class="text-danger"></span>
                 </div>
 
                 <button type="submit" class="btn btn-danger">
@@ -138,4 +150,5 @@
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/match-form.js" asp-append-version="true"></script>
 }

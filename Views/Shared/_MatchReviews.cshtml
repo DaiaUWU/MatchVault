@@ -1,0 +1,47 @@
+@using System.Security.Claims
+@model IReadOnlyList<MatchReview>
+@{
+    var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+    // The match ID is set by the details view, including when there are no reviews.
+    var matchId = (int)ViewData["MatchId"]!;
+}
+<section class="mt-5">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-3">
+        <h2 class="fw-bold mb-0">Community reviews</h2>
+        @if (User.Identity?.IsAuthenticated == true)
+        {
+            <a asp-controller="Reviews" asp-action="Edit" asp-route-matchId="@matchId" class="btn btn-danger">Write or edit review</a>
+        }
+        else
+        {
+            <a asp-controller="Account" asp-action="Login" class="btn btn-outline-light">Sign in to review</a>
+        }
+    </div>
+    @if (Model.Count == 0)
+    {
+        <p class="text-secondary">No community reviews yet.</p>
+    }
+    else
+    {
+        <p class="text-warning">★ @Model.Average(r => r.Score).ToString("0.0") / 10 · @Model.Count reviews</p>
+        @foreach (var review in Model)
+        {
+            <article class="card bg-dark p-4 mb-3">
+                <div class="d-flex flex-wrap justify-content-between gap-2">
+                    <strong>@(review.User.UserName ?? "Member")</strong>
+                    <span class="text-warning">★ @review.Score / 10</span>
+                </div>
+                <p class="text-secondary small mt-1">@review.UpdatedAt.ToString("MMM d, yyyy")</p>
+                <p class="review-comment">@review.Comment</p>
+                @if (review.UserId == userId || User.IsInRole(RoleNames.Administrator))
+                {
+                    <form asp-controller="Reviews" asp-action="Delete" method="post">
+                        <input type="hidden" name="id" value="@review.Id" />
+                        <input type="hidden" name="matchId" value="@matchId" />
+                        <button type="submit" class="btn btn-sm btn-outline-danger">Delete review</button>
+                    </form>
+                }
+            </article>
+        }
+    }
+</section>

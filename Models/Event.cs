@@ -30,6 +30,8 @@ namespace MatchVault.Models
         public string? Description { get; set; }
 
         [Display(Name = "Event Poster")]
+        [StringLength(2048)]
+        [RegularExpression(@"https?://[^\s]+", ErrorMessage = "Enter an HTTP or HTTPS image URL.")]
         public string? ImageUrl { get; set; }
     }
 }

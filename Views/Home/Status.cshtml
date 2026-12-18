@@ -1,0 +1,10 @@
+@model int
+@{
+    ViewData["Title"] = Model == 404 ? "Page not found" : "Request error";
+}
+<section class="text-center py-5">
+    <div class="display-2 fw-bold text-danger">@Model</div>
+    <h1>@(Model == 404 ? "This page is not in the vault" : "Something went wrong")</h1>
+    <p class="text-secondary">The requested page or action could not be completed.</p>
+    <a asp-controller="Home" asp-action="Index" class="btn btn-danger">Back to home</a>
+</section>
